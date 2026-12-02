@@ -37,4 +37,4 @@ Para o correto funcionamento dos scripts e carregamento de assets, mantenha a á
 ├── script.js           # Lógica de manipulação do DOM e escopo de dados
 └── img/                # Assets gráficos obrigatórios
     ├── Logo_Endosso.png
-    └── colheiradeira_pdsl.png
+    └── colheitadeira_pdsl.png
