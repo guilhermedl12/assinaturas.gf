@@ -343,6 +343,83 @@ input:focus, select:focus {
     padding: 12px;
 }
 
+.browser-permission-example {
+    margin: 16px 0 0;
+}
+
+.browser-permission-example figcaption {
+    margin-bottom: 8px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.browser-permission {
+    width: 100%;
+    max-width: 400px;
+    margin-left: auto;
+    padding: 18px;
+    background: #171f20;
+    color: #f1f5f9;
+    border-radius: 14px;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    display: inline-grid;
+    margin: 12px 0px;
+}
+
+.permission-header,
+.permission-content,
+.permission-actions {
+    display: flex;
+    align-items: center;
+}
+
+.permission-header {
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 15px;
+}
+
+.permission-close {
+    color: #ffffff;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.permission-content {
+    gap: 16px;
+    margin: 18px 0;
+}
+
+.permission-content p {
+    margin: 0;
+    color: #f1f5f9;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.clipboard-icon {
+    font-size: 28px;
+}
+
+.permission-actions {
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.permission-actions span {
+    border-radius: 24px;
+    padding: 10px 16px;
+    background: #006b70;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.permission-actions .allow {
+    background: #00858b;
+}
+
 .exemplo-opcao {
     display: flex;
     align-items: center;
