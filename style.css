@@ -246,15 +246,27 @@ input:focus, select:focus {
 }
 
 .exemplo-tela {
+    position: relative;
     min-height: 180px;
-    border: 1.5px solid #dbe3ec;
+    border: 1.5px dashed #cbd5e1;
     border-radius: 10px;
-    background: #f8fafc;
+    background: #f1f5f9;
     padding: 14px;
+    opacity: 0.82;
+}
+
+.exemplo-tela::before {
+    content: "EXEMPLO ILUSTRATIVO";
+    display: block;
+    margin-bottom: 10px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
 }
 
 .exemplo-barra {
-    background: #1a1a1a;
+    background: #64748b;
     color: #ffffff;
     border-radius: 6px;
     padding: 10px;
@@ -262,8 +274,8 @@ input:focus, select:focus {
 }
 
 .exemplo-assinatura {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
     border-radius: 6px;
     padding: 16px;
     margin-bottom: 12px;
@@ -277,13 +289,13 @@ input:focus, select:focus {
     margin-left: auto;
     width: fit-content;
     border-radius: 6px;
-    background: #1a1a1a;
+    background: #64748b;
     color: #ffffff;
     padding: 8px 12px;
 }
 
 .exemplo-botao.verde {
-    background: #2e7d32;
+    background: #6b8f71;
 }
 
 .exemplo-barra-direita {
@@ -293,8 +305,8 @@ input:focus, select:focus {
 }
 
 .exemplo-barra-direita span {
-    background: #ffffff;
-    color: #1a1a1a;
+    background: #e2e8f0;
+    color: #475569;
     border-radius: 5px;
     padding: 6px 8px;
 }
@@ -305,7 +317,7 @@ input:focus, select:focus {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    color: #2e7d32;
+    color: #5f8066;
 }
 
 .exemplo-sucesso-icon {
@@ -315,7 +327,7 @@ input:focus, select:focus {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: #2e7d32;
+    background: #6b8f71;
     color: #ffffff;
     font-size: 32px;
 }
@@ -323,22 +335,22 @@ input:focus, select:focus {
 .exemplo-menu {
     display: flex;
     gap: 18px;
-    border-bottom: 1px solid #dbe3ec;
+    border-bottom: 1px solid #cbd5e1;
     padding: 8px;
 }
 
 .exemplo-conteudo {
     margin-top: 12px;
-    background: #ffffff;
-    border: 1px solid #dbe3ec;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
     border-radius: 6px;
     padding: 28px 12px;
 }
 
 .exemplo-editor {
     min-height: 82px;
-    background: #ffffff;
-    border: 1px solid #dbe3ec;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
     border-radius: 6px;
     padding: 12px;
 }
@@ -357,7 +369,7 @@ input:focus, select:focus {
     width: 81%;
     max-width: 324px;
     padding: 14px;
-    background: #171f20;
+    background: #476169;
     color: #f1f5f9;
     border-radius: 13px;
     font-family: Arial, sans-serif;
@@ -409,14 +421,14 @@ input:focus, select:focus {
 .permission-actions span {
     border-radius: 22px;
     padding: 8px 13px;
-    background: #006b70;
+    background: #274042;
     color: #ffffff;
     font-size: 11px;
     font-weight: bold;
 }
 
 .permission-actions .allow {
-    background: #00858b;
+    background: #738f91;
 }
 
 .exemplo-opcao {
