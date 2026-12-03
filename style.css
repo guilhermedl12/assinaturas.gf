@@ -15,7 +15,7 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background: url(img/colheitadeira_pdsl.png) no-repeat center center fixed;
+    background: url(img/colheiradeira_pdsl.png) no-repeat center center fixed;
     background-size: cover;
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
