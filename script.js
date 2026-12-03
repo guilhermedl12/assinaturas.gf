@@ -115,3 +115,57 @@ function copiarAssinatura() {
 
     document.getElementById("mensagem").innerText = "Assinatura copiada! Agora é só colar no seu e-mail ✅";
 }
+
+const tutorial = document.getElementById("tutorial-assinatura");
+const abrirTutorial = document.getElementById("abrir-tutorial");
+const fecharTutorial = document.getElementById("fechar-tutorial");
+const anterior = document.getElementById("tutorial-anterior");
+const proximo = document.getElementById("tutorial-proximo");
+const contador = document.getElementById("tutorial-contador");
+let passoAtual = 1;
+
+function mostrarPasso(numero) {
+    const totalPassos = document.querySelectorAll(".tutorial-passo").length;
+    passoAtual = Math.max(1, Math.min(totalPassos, numero));
+
+    document.querySelectorAll(".tutorial-passo").forEach((passo) => {
+        passo.classList.toggle("ativo", passo.dataset.passo === String(passoAtual));
+    });
+
+    document.querySelectorAll(".passo-indicador").forEach((indicador) => {
+        indicador.classList.toggle("ativo", indicador.dataset.passo === String(passoAtual));
+    });
+
+    contador.textContent = passoAtual === totalPassos ? "Pronto" : `${passoAtual} de ${totalPassos}`;
+    anterior.disabled = passoAtual === 1;
+    anterior.style.opacity = passoAtual === 1 ? "0.5" : "1";
+    proximo.textContent = passoAtual === totalPassos ? "Concluir" : "Próximo";
+}
+
+abrirTutorial.addEventListener("click", () => {
+    mostrarPasso(1);
+    tutorial.showModal();
+});
+
+fecharTutorial.addEventListener("click", () => tutorial.close());
+
+anterior.addEventListener("click", () => mostrarPasso(passoAtual - 1));
+
+proximo.addEventListener("click", () => {
+    const totalPassos = document.querySelectorAll(".tutorial-passo").length;
+    if (passoAtual === totalPassos) {
+        tutorial.close();
+        return;
+    }
+    mostrarPasso(passoAtual + 1);
+});
+
+document.querySelectorAll(".passo-indicador").forEach((indicador) => {
+    indicador.addEventListener("click", () => mostrarPasso(Number(indicador.dataset.passo)));
+});
+
+tutorial.addEventListener("click", (evento) => {
+    if (evento.target === tutorial) {
+        tutorial.close();
+    }
+});

@@ -72,6 +72,104 @@
         </div>
     </div>
 
+    <div id="acoes-email">
+        <button type="button" class="btn-mail" onclick="window.open('https://outlook.com/grupofarias.com.br', '_blank', 'noopener,noreferrer')">
+           📧 Acessar WebMail
+        </button>
+        <button type="button" class="btn-tutorial" id="abrir-tutorial">
+            ❔ Como adicionar a assinatura
+        </button>
+    </div>
+
+    <dialog id="tutorial-assinatura" aria-labelledby="titulo-tutorial">
+        <div class="tutorial-cabecalho">
+            <h2 id="titulo-tutorial">Como inserir sua assinatura</h2>
+            <button type="button" class="tutorial-fechar" id="fechar-tutorial" aria-label="Fechar tutorial">&times;</button>
+        </div>
+
+        <div class="tutorial-progresso" aria-label="Progresso do tutorial">
+            <button type="button" class="passo-indicador ativo" data-passo="1">Passo 1</button>
+            <button type="button" class="passo-indicador" data-passo="2">Passo 2</button>
+            <button type="button" class="passo-indicador" data-passo="3">Passo 3</button>
+            <button type="button" class="passo-indicador" data-passo="4">Passo 4</button>
+            <button type="button" class="passo-indicador" data-passo="5">Passo 5</button>
+            <button type="button" class="passo-indicador" data-passo="6">Pronto</button>
+        </div>
+
+        <div class="tutorial-conteudo">
+            <section class="tutorial-passo ativo" data-passo="1">
+                <h3>1. Gere sua assinatura</h3>
+                <p>Preencha o formulário, clique em <strong>Gerar assinatura</strong> e depois em <strong>Copiar assinatura</strong>.</p>
+                <div class="exemplo-tela">
+                    <div class="exemplo-barra">Assinatura gerada</div>
+                    <div class="exemplo-assinatura">Nome do Colaborador<br><span>Seu cargo | Seu departamento</span></div>
+                    <div class="exemplo-botao">Copiar assinatura</div>
+                </div>
+            </section>
+
+            <section class="tutorial-passo" data-passo="2">
+                <h3>2. Abra as configurações do Outlook</h3>
+                <p>Acesse o WebMail e clique no ícone de engrenagem <strong>Configurações</strong>, localizado no canto superior direito da página.</p>
+                <div class="exemplo-tela">
+                    <div class="exemplo-barra exemplo-barra-direita">Área do Outlook <span>⚙️ Configurações</span></div>
+                    <div class="exemplo-conteudo">Clique no ícone de engrenagem no canto superior direito. <span style="color: #ff0800;">Que pode estar dentro de •••, ao lado da foto de perfil.</span></div>
+                </div>
+            </section>
+
+            <section class="tutorial-passo" data-passo="3">
+                <h3>3. Localize a área de assinaturas</h3>
+                <p>Nas configurações, acesse <strong>Contas</strong> &gt; <strong>Assinaturas</strong>. Em seguida, selecione a opção para adicionar uma nova assinatura.</p>
+                <div class="exemplo-tela">
+                    <div class="exemplo-barra">⚙️ Configurações</div>
+                    <div class="exemplo-menu">
+                        <span>Geral</span>
+                        <strong>Contas</strong>
+                        <span>Calendário</span>
+                    </div>
+                    <div class="exemplo-conteudo">Contas &gt; Assinaturas &gt; <strong>Adicionar nova assinatura</strong></div>
+                </div>
+            </section>
+
+            <section class="tutorial-passo" data-passo="4">
+                <h3>4. Insira sua assinatura</h3>
+                <p>Dê um nome à assinatura, por exemplo, <strong>Assinatura Grupo Farias</strong>. Cole no campo de edição o conteúdo copiado no gerador.</p>
+                <div class="exemplo-tela">
+                    <div class="exemplo-editor">
+                        <strong>Nome da assinatura:</strong> Assinatura Grupo Farias
+                        <hr>
+                        <span>[Conteúdo copiado do gerador]</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tutorial-passo" data-passo="5">
+                <h3>5. Configure e salve</h3>
+                <p>Marque a opção para incluir a assinatura automaticamente em <strong>novas mensagens</strong>. Se desejar, selecione também <strong>respostas e encaminhamentos</strong>. Depois, clique em <strong>Salvar</strong>.</p>
+                <div class="exemplo-tela">
+                    <div class="exemplo-editor">Assinatura pronta para uso</div>
+                    <label class="exemplo-opcao"><input type="checkbox" checked onclick="return false;"> Usar em novas mensagens</label>
+                    <label class="exemplo-opcao"><input type="checkbox" checked onclick="return false;"> Usar em respostas e encaminhamentos</label>
+                    <div class="exemplo-botao verde">Salvar</div>
+                </div>
+            </section>
+
+            <section class="tutorial-passo" data-passo="6">
+                <h3>Pronto!</h3>
+                <p>Sua assinatura estará configurada para utilização nos e-mails corporativos.</p>
+                <div class="exemplo-tela exemplo-sucesso">
+                    <div class="exemplo-sucesso-icon">✓</div>
+                    <strong>Assinatura configurada</strong>
+                </div>
+            </section>
+        </div>
+
+        <div class="tutorial-navegacao">
+            <button type="button" class="btn-tutorial-voltar" id="tutorial-anterior">Anterior</button>
+            <span id="tutorial-contador">1 de 3</span>
+            <button type="button" class="btn-tutorial-avancar" id="tutorial-proximo">Próximo</button>
+        </div>
+    </dialog>
+
     <script src="script.js"></script>
 </body>
 

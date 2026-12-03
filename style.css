@@ -12,6 +12,7 @@ html, body {
 body {
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     background: url(img/colheitadeira_pdsl.png) no-repeat center center fixed;
@@ -19,6 +20,15 @@ body {
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     padding: 30px 15px;
+}
+
+#acoes-email {
+    width: 100%;
+    max-width: 560px;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
 }
 
 #box {
@@ -135,6 +145,252 @@ input:focus, select:focus {
     accent-color: #d4af37;
 }
 
+.btn-mail {
+    font-weight: 500;
+    background-color: #d4af37;
+    color: #ffffff;
+    width: 100%;
+}
+
+.btn-mail:hover {
+    background-color: #af8600;
+    transform: translateY(-1px);
+}
+
+.btn-tutorial {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border: 1.5px solid #d4af37;
+    width: 100%;
+}
+
+.btn-tutorial:hover {
+    background-color: #fff9e6;
+    transform: translateY(-1px);
+}
+
+#tutorial-assinatura {
+    width: min(680px, calc(100% - 30px));
+    max-height: calc(100vh - 40px);
+    border: none;
+    border-radius: 16px;
+    padding: 24px;
+    color: #1a1a1a;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+#tutorial-assinatura::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.tutorial-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.tutorial-cabecalho h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.tutorial-fechar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    padding: 0;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #1a1a1a;
+    font-size: 24px;
+}
+
+.tutorial-progresso {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.passo-indicador {
+    background: #f1f5f9;
+    color: #64748b;
+    width: auto;
+    padding: 10px;
+}
+
+.passo-indicador.ativo {
+    background: #d4af37;
+    color: #1a1a1a;
+}
+
+.tutorial-passo {
+    display: none;
+}
+
+.tutorial-passo.ativo {
+    display: block;
+}
+
+.tutorial-passo h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.tutorial-passo p {
+    margin: 0 0 16px;
+    line-height: 1.5;
+    color: #475569;
+}
+
+.exemplo-tela {
+    min-height: 180px;
+    border: 1.5px solid #dbe3ec;
+    border-radius: 10px;
+    background: #f8fafc;
+    padding: 14px;
+}
+
+.exemplo-barra {
+    background: #1a1a1a;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 12px;
+}
+
+.exemplo-assinatura {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.exemplo-assinatura span {
+    color: #64748b;
+}
+
+.exemplo-botao {
+    margin-left: auto;
+    width: fit-content;
+    border-radius: 6px;
+    background: #1a1a1a;
+    color: #ffffff;
+    padding: 8px 12px;
+}
+
+.exemplo-botao.verde {
+    background: #2e7d32;
+}
+
+.exemplo-barra-direita {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.exemplo-barra-direita span {
+    background: #ffffff;
+    color: #1a1a1a;
+    border-radius: 5px;
+    padding: 6px 8px;
+}
+
+.exemplo-sucesso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #2e7d32;
+}
+
+.exemplo-sucesso-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #2e7d32;
+    color: #ffffff;
+    font-size: 32px;
+}
+
+.exemplo-menu {
+    display: flex;
+    gap: 18px;
+    border-bottom: 1px solid #dbe3ec;
+    padding: 8px;
+}
+
+.exemplo-conteudo {
+    margin-top: 12px;
+    background: #ffffff;
+    border: 1px solid #dbe3ec;
+    border-radius: 6px;
+    padding: 28px 12px;
+}
+
+.exemplo-editor {
+    min-height: 82px;
+    background: #ffffff;
+    border: 1px solid #dbe3ec;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.exemplo-opcao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.exemplo-opcao input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    accent-color: #d4af37;
+}
+
+.tutorial-navegacao {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.tutorial-navegacao button {
+    width: auto;
+}
+
+.btn-tutorial-voltar,
+.btn-tutorial-avancar {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+.btn-tutorial-voltar {
+    justify-self: start;
+}
+
+.btn-tutorial-avancar {
+    justify-self: end;
+}
+
+#tutorial-contador {
+    color: #64748b;
+    font-size: 13px;
+}
+
 button {
     font-family: inherit;
     font-weight: 500;
@@ -207,5 +463,19 @@ button {
     }
     #box {
         padding: 24px;
+    }
+    #acoes-email {
+        grid-template-columns: 1fr;
+    }
+    #tutorial-assinatura {
+        padding: 18px;
+    }
+    .tutorial-progresso {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+    }
+    .passo-indicador {
+        padding: 10px 6px;
+        font-size: 12px;
     }
 }
