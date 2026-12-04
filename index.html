@@ -20,7 +20,7 @@
 
         <h3>GERADOR DE ASSINATURA DE E-MAIL</h3>
 
-        <form>
+        <form id="form-assinatura">
             <div class="input-group">
                 <input type="text" id="nome" placeholder="Nome completo" required>
             </div>
@@ -62,19 +62,19 @@
                 <span>Mostrar telefone da unidade</span>
             </label>
 
-            <button type="button" class="btn-primary" onclick="gerarAssinatura()">Gerar assinatura</button>
+            <button type="submit" class="btn-primary">Gerar assinatura</button>
         </form>
 
-        <div id="preview-section" style="display: none;">
+        <div id="preview-section" hidden>
             <p id="assinatura_name">Assinatura gerada:</p>
             <div id="assinatura"></div>
-            <button type="button" class="btn-secondary" onclick="copiarAssinatura()">Copiar assinatura</button>
+            <button type="button" id="copiar-assinatura" class="btn-secondary">Copiar assinatura</button>
             <p id="mensagem"></p>
         </div>
     </div>
 
     <div id="acoes-email">
-        <button type="button" class="btn-mail" onclick="window.open('https://outlook.com/grupofarias.com.br', '_blank', 'noopener,noreferrer')">
+        <button type="button" class="btn-mail" id="abrir-webmail">
            📧 Acessar WebMail
         </button>
         <button type="button" class="btn-tutorial" id="abrir-tutorial">
@@ -82,24 +82,25 @@
         </button>
     </div>
 
-    <dialog id="tutorial-assinatura" aria-labelledby="titulo-tutorial">
+    <dialog id="tutorial-assinatura" aria-labelledby="titulo-tutorial" aria-describedby="descricao-tutorial">
         <div class="tutorial-cabecalho">
             <h2 id="titulo-tutorial">Como inserir sua assinatura</h2>
             <button type="button" class="tutorial-fechar" id="fechar-tutorial" aria-label="Fechar tutorial">&times;</button>
         </div>
+        <p id="descricao-tutorial" class="tutorial-descricao">Siga os passos abaixo para configurar sua assinatura no Outlook Web.</p>
 
-        <div class="tutorial-progresso" aria-label="Progresso do tutorial">
-            <button type="button" class="passo-indicador ativo" data-passo="1">Passo 1</button>
-            <button type="button" class="passo-indicador" data-passo="2">Passo 2</button>
-            <button type="button" class="passo-indicador" data-passo="3">Passo 3</button>
-            <button type="button" class="passo-indicador" data-passo="4">Passo 4</button>
-            <button type="button" class="passo-indicador" data-passo="5">Passo 5</button>
-            <button type="button" class="passo-indicador" data-passo="6">Pronto</button>
+        <div class="tutorial-progresso" role="tablist" aria-label="Etapas do tutorial">
+            <button type="button" id="indicador-passo-1" class="passo-indicador ativo" data-passo="1" role="tab" aria-controls="tutorial-passo-1" aria-selected="true">Passo 1</button>
+            <button type="button" id="indicador-passo-2" class="passo-indicador" data-passo="2" role="tab" aria-controls="tutorial-passo-2" aria-selected="false" tabindex="-1">Passo 2</button>
+            <button type="button" id="indicador-passo-3" class="passo-indicador" data-passo="3" role="tab" aria-controls="tutorial-passo-3" aria-selected="false" tabindex="-1">Passo 3</button>
+            <button type="button" id="indicador-passo-4" class="passo-indicador" data-passo="4" role="tab" aria-controls="tutorial-passo-4" aria-selected="false" tabindex="-1">Passo 4</button>
+            <button type="button" id="indicador-passo-5" class="passo-indicador" data-passo="5" role="tab" aria-controls="tutorial-passo-5" aria-selected="false" tabindex="-1">Passo 5</button>
+            <button type="button" id="indicador-passo-6" class="passo-indicador" data-passo="6" role="tab" aria-controls="tutorial-passo-6" aria-selected="false" tabindex="-1">Pronto</button>
         </div>
 
         <div class="tutorial-conteudo">
-            <section class="tutorial-passo ativo" data-passo="1">
-                <h3>1. Gere sua assinatura</h3>
+            <section id="tutorial-passo-1" class="tutorial-passo" data-passo="1" role="tabpanel" aria-labelledby="indicador-passo-1">
+                <h3 tabindex="-1">1. Gere sua assinatura</h3>
                 <p>Preencha o formulário, clique em <strong>Gerar assinatura</strong> e depois em <strong>Copiar assinatura</strong>.</p>
                 <div class="exemplo-tela">
                     <div class="exemplo-barra">Assinatura gerada</div>
@@ -108,17 +109,17 @@
                 </div>
             </section>
 
-            <section class="tutorial-passo" data-passo="2">
-                <h3>2. Abra as configurações do Outlook</h3>
+            <section id="tutorial-passo-2" class="tutorial-passo" data-passo="2" role="tabpanel" aria-labelledby="indicador-passo-2" hidden>
+                <h3 tabindex="-1">2. Abra as configurações do Outlook</h3>
                 <p>Acesse o WebMail e clique no ícone de engrenagem <strong>Configurações</strong>, localizado no canto superior direito da página.</p>
                 <div class="exemplo-tela">
                     <div class="exemplo-barra exemplo-barra-direita">Área do Outlook <span>⚙️ Configurações</span></div>
-                    <div class="exemplo-conteudo">Clique no ícone de engrenagem no canto superior direito. <span style="color: #af912f;">Que pode estar dentro de •••, ao lado da foto de perfil.</span></div>
+                    <div class="exemplo-conteudo">Clique no ícone de engrenagem no canto superior direito. <span class="texto-configuracoes">Que pode estar dentro de •••, ao lado da foto de perfil.</span></div>
                 </div>
             </section>
 
-            <section class="tutorial-passo" data-passo="3">
-                <h3>3. Localize a área de assinaturas</h3>
+            <section id="tutorial-passo-3" class="tutorial-passo" data-passo="3" role="tabpanel" aria-labelledby="indicador-passo-3" hidden>
+                <h3 tabindex="-1">3. Localize a área de assinaturas</h3>
                 <p>Nas configurações, acesse <strong>Contas</strong> &gt; <strong>Assinaturas</strong>. Em seguida, selecione a opção para adicionar uma nova assinatura.</p>
                 <div class="exemplo-tela">
                     <div class="exemplo-barra">⚙️ Configurações</div>
@@ -131,9 +132,9 @@
                 </div>
             </section>
 
-            <section class="tutorial-passo" data-passo="4">
-                <h3>4. Insira sua assinatura</h3>
-                <p>Dê um nome à assinatura, por exemplo, <strong>Assinatura Grupo Farias</strong>, e cole no campo de edição o conteúdo copiado no gerador.</p>
+            <section id="tutorial-passo-4" class="tutorial-passo" data-passo="4" role="tabpanel" aria-labelledby="indicador-passo-4" hidden>
+                <h3 tabindex="-1">4. Insira sua assinatura</h3>
+                <p>Dê um nome à assinatura, por exemplo, <strong>Assinatura Grupo Farias</strong>. Clique no campo de edição e cole o conteúdo copiado com <strong>Ctrl+V</strong>.</p>
                 <div class="exemplo-tela">
                     <div class="exemplo-editor">
                         <strong>Nome da assinatura:</strong> Assinatura Grupo Farias
@@ -157,35 +158,39 @@
                             </div>
                         </div>
                         <figcaption>Se o navegador solicitar acesso à área de transferência, escolha <strong>Permitir</strong>.</figcaption>
-                        <figcaption> <span style="color: #ff0a02;"> Se não não houver a solicitação, pode seguir em frente.</span></figcaption>
+                        <figcaption class="texto-aviso">Se o navegador não solicitar acesso, continue para a próxima etapa.</figcaption>
                     </figure>
                 </div>
             </section>
 
-            <section class="tutorial-passo" data-passo="5">
-                <h3>5. Configure e salve</h3>
-                <p>Marque a opção para definir como padrão para <strong>novas mensagens</strong>. Se desejar, selecione também <strong>respostas e encaminhamentos</strong>. Depois, clique em <strong>Salvar</strong>.</p>
+            <section id="tutorial-passo-5" class="tutorial-passo" data-passo="5" role="tabpanel" aria-labelledby="indicador-passo-5" hidden>
+                <h3 tabindex="-1">5. Configure e salve</h3>
+                <p>Confira se o layout da assinatura foi mantido. Marque a opção para definir como padrão para <strong>novas mensagens</strong>. Se desejar, selecione também <strong>respostas e encaminhamentos</strong>. Depois, clique em <strong>Salvar</strong>.</p>
                 <div class="exemplo-tela">
                     <div class="exemplo-editor">Assinatura pronta para uso</div>
-                    <label class="exemplo-opcao"><input type="checkbox" checked onclick="return false;"> Definir como padrão para novas mensagens</label>
-                    <label class="exemplo-opcao"><input type="checkbox" checked onclick="return false;"> Definir como padrão para respostas e encaminhamentos</label>
+                    <label class="exemplo-opcao"><input type="checkbox" checked disabled> Definir como padrão para novas mensagens</label>
+                    <label class="exemplo-opcao"><input type="checkbox" checked disabled> Definir como padrão para respostas e encaminhamentos</label>
                     <div class="exemplo-botao verde">Salvar</div>
                 </div>
             </section>
 
-            <section class="tutorial-passo" data-passo="6">
-                <h3>Pronto!</h3>
+            <section id="tutorial-passo-6" class="tutorial-passo" data-passo="6" role="tabpanel" aria-labelledby="indicador-passo-6" hidden>
+                <h3 tabindex="-1">Pronto!</h3>
                 <p>Sua assinatura estará configurada para utilização nos e-mails corporativos.</p>
                 <div class="exemplo-tela exemplo-sucesso">
                     <div class="exemplo-sucesso-icon">✓</div>
                     <strong>Assinatura configurada</strong>
+                    <div class="tutorial-acoes">
+                        <button type="button" id="tutorial-revisar" class="tutorial-acao-secundaria">Revisar passos</button>
+                        <button type="button" id="tutorial-webmail" class="tutorial-acao-principal">Abrir WebMail</button>
+                    </div>
                 </div>
             </section>
         </div>
 
         <div class="tutorial-navegacao">
             <button type="button" class="btn-tutorial-voltar" id="tutorial-anterior">Anterior</button>
-            <span id="tutorial-contador">1 de 3</span>
+            <span id="tutorial-contador" aria-live="polite">1 de 6</span>
             <button type="button" class="btn-tutorial-avancar" id="tutorial-proximo">Próximo</button>
         </div>
     </dialog>

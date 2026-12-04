@@ -30,21 +30,38 @@ const unidades = {
         telefone: "+55 68 3224-1205"
     },
     GYN: {
-        empresa: "Escritório Goânia",
+        empresa: "Escritório Goiânia",
         endereco: "R. Terezina, 380 - Alto da Glória, Goiânia/GO, CEP 74815-715",
         telefone: "+55 62 3121-0595"
     }
 };
 
 
-function gerarAssinatura() {
-    const nome = document.getElementById("nome").value;
-    const cargo = document.getElementById("cargo").value;
-    const departamento = document.getElementById("departamento").value;
-    const emailUsuario = document.getElementById("emailUsuario").value;
-    const unidade = document.getElementById("unidade").value;
-    const ramal = document.getElementById("ramal").value;
-    const mostrarTelefone = document.getElementById("mostrarTelefone").checked;
+const elementos = {
+    form: document.getElementById("form-assinatura"),
+    nome: document.getElementById("nome"),
+    cargo: document.getElementById("cargo"),
+    departamento: document.getElementById("departamento"),
+    emailUsuario: document.getElementById("emailUsuario"),
+    unidade: document.getElementById("unidade"),
+    ramal: document.getElementById("ramal"),
+    mostrarTelefone: document.getElementById("mostrarTelefone"),
+    assinatura: document.getElementById("assinatura"),
+    preview: document.getElementById("preview-section"),
+    mensagem: document.getElementById("mensagem"),
+    copiar: document.getElementById("copiar-assinatura"),
+};
+
+function gerarAssinatura(evento) {
+    evento.preventDefault();
+
+    const nome = elementos.nome.value;
+    const cargo = elementos.cargo.value;
+    const departamento = elementos.departamento.value;
+    const emailUsuario = elementos.emailUsuario.value;
+    const unidade = elementos.unidade.value;
+    const ramal = elementos.ramal.value;
+    const mostrarTelefone = elementos.mostrarTelefone.checked;
 
     if (!emailUsuario || !unidade || !nome || !cargo || !departamento) {
         alert("Por favor, preencha todos os campos obrigatórios.");
@@ -58,7 +75,7 @@ function gerarAssinatura() {
         ? `📞 ${dados.telefone}${ramal ? " | Ramal " + ramal : ""}<br>`
         : "";
 
-    document.getElementById("assinatura").innerHTML = `
+    elementos.assinatura.innerHTML = `
     <table cellpadding="0" cellspacing="0" style="font-family:Arial, Helvetica, sans-serif; font-size:12px; color:#1a1a1a; line-height: 1.4;">
         <tr>
             <td style="padding-right:16px; vertical-align:middle;">
@@ -87,34 +104,39 @@ function gerarAssinatura() {
         </tr>
     </table>`;
 
-    document.getElementById("preview-section").style.display = "block";
-    document.getElementById("mensagem").innerText = "";
+    elementos.preview.hidden = false;
+    elementos.mensagem.textContent = "";
     
     window.scrollTo({
-        top: document.getElementById("preview-section").offsetTop,
-        behavior: 'smooth'
+        top: elementos.preview.offsetTop,
+        behavior: "smooth"
     });
 }
 
 
 function copiarAssinatura() {
-    const signatureArea = document.getElementById("assinatura");
-
-    if (!signatureArea.innerHTML.trim()) {
+    if (!elementos.assinatura.innerHTML.trim()) {
         alert("Gere a assinatura primeiro.");
         return;
     }
 
     const range = document.createRange();
-    range.selectNode(signatureArea);
-    window.getSelection().removeAllRanges();
-    window.getSelection().addRange(range);
+    const selecao = window.getSelection();
+    range.selectNode(elementos.assinatura);
+    selecao.removeAllRanges();
+    selecao.addRange(range);
 
     document.execCommand("copy");
-    window.getSelection().removeAllRanges();
+    selecao.removeAllRanges();
 
-    document.getElementById("mensagem").innerText = "Assinatura copiada! Agora é só colar no seu e-mail ✅";
+    elementos.mensagem.textContent = "Assinatura copiada! Agora é só colar no seu e-mail ✅";
 }
+
+elementos.form.addEventListener("submit", gerarAssinatura);
+elementos.copiar.addEventListener("click", copiarAssinatura);
+document.getElementById("abrir-webmail").addEventListener("click", () => {
+    window.open("https://outlook.com/grupofarias.com.br", "_blank", "noopener,noreferrer");
+});
 
 const tutorial = document.getElementById("tutorial-assinatura");
 const abrirTutorial = document.getElementById("abrir-tutorial");
@@ -122,24 +144,39 @@ const fecharTutorial = document.getElementById("fechar-tutorial");
 const anterior = document.getElementById("tutorial-anterior");
 const proximo = document.getElementById("tutorial-proximo");
 const contador = document.getElementById("tutorial-contador");
+const passos = document.querySelectorAll(".tutorial-passo");
+const indicadores = document.querySelectorAll(".passo-indicador");
+const totalPassos = passos.length;
 let passoAtual = 1;
 
-function mostrarPasso(numero) {
-    const totalPassos = document.querySelectorAll(".tutorial-passo").length;
+function mostrarPasso(numero, focarTitulo = false) {
     passoAtual = Math.max(1, Math.min(totalPassos, numero));
 
-    document.querySelectorAll(".tutorial-passo").forEach((passo) => {
-        passo.classList.toggle("ativo", passo.dataset.passo === String(passoAtual));
+    passos.forEach((passo) => {
+        const ativo = passo.dataset.passo === String(passoAtual);
+        passo.hidden = !ativo;
     });
 
-    document.querySelectorAll(".passo-indicador").forEach((indicador) => {
-        indicador.classList.toggle("ativo", indicador.dataset.passo === String(passoAtual));
+    indicadores.forEach((indicador) => {
+        const ativo = indicador.dataset.passo === String(passoAtual);
+        indicador.classList.toggle("ativo", ativo);
+        indicador.setAttribute("aria-selected", String(ativo));
+        if (ativo) {
+            indicador.setAttribute("aria-current", "step");
+            indicador.tabIndex = 0;
+        } else {
+            indicador.removeAttribute("aria-current");
+            indicador.tabIndex = -1;
+        }
     });
 
     contador.textContent = passoAtual === totalPassos ? "Pronto" : `${passoAtual} de ${totalPassos}`;
     anterior.disabled = passoAtual === 1;
-    anterior.style.opacity = passoAtual === 1 ? "0.5" : "1";
     proximo.textContent = passoAtual === totalPassos ? "Concluir" : "Próximo";
+
+    if (focarTitulo) {
+        document.querySelector(`.tutorial-passo[data-passo="${passoAtual}"] h3`).focus();
+    }
 }
 
 abrirTutorial.addEventListener("click", () => {
@@ -149,19 +186,38 @@ abrirTutorial.addEventListener("click", () => {
 
 fecharTutorial.addEventListener("click", () => tutorial.close());
 
-anterior.addEventListener("click", () => mostrarPasso(passoAtual - 1));
+anterior.addEventListener("click", () => mostrarPasso(passoAtual - 1, true));
 
 proximo.addEventListener("click", () => {
-    const totalPassos = document.querySelectorAll(".tutorial-passo").length;
     if (passoAtual === totalPassos) {
         tutorial.close();
         return;
     }
-    mostrarPasso(passoAtual + 1);
+    mostrarPasso(passoAtual + 1, true);
 });
 
-document.querySelectorAll(".passo-indicador").forEach((indicador) => {
-    indicador.addEventListener("click", () => mostrarPasso(Number(indicador.dataset.passo)));
+indicadores.forEach((indicador) => {
+    indicador.addEventListener("click", () => mostrarPasso(Number(indicador.dataset.passo), true));
+    indicador.addEventListener("keydown", (evento) => {
+        let destino = passoAtual;
+
+        if (evento.key === "ArrowRight" || evento.key === "ArrowDown") destino = passoAtual + 1;
+        if (evento.key === "ArrowLeft" || evento.key === "ArrowUp") destino = passoAtual - 1;
+        if (evento.key === "Home") destino = 1;
+        if (evento.key === "End") destino = totalPassos;
+
+        if (destino !== passoAtual) {
+            evento.preventDefault();
+            mostrarPasso(destino, true);
+        }
+    });
+});
+
+document.getElementById("tutorial-revisar").addEventListener("click", () => mostrarPasso(1, true));
+
+document.getElementById("tutorial-webmail").addEventListener("click", () => {
+    tutorial.close();
+    window.open("https://outlook.com/grupofarias.com.br", "_blank", "noopener,noreferrer");
 });
 
 tutorial.addEventListener("click", (evento) => {

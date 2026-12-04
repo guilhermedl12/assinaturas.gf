@@ -172,6 +172,7 @@ input:focus, select:focus {
 #tutorial-assinatura {
     width: min(680px, calc(100% - 30px));
     max-height: calc(100vh - 40px);
+    overflow-y: auto;
     border: none;
     border-radius: 16px;
     padding: 24px;
@@ -194,6 +195,12 @@ input:focus, select:focus {
 .tutorial-cabecalho h2 {
     margin: 0;
     font-size: 20px;
+}
+
+.tutorial-descricao {
+    margin: 8px 0 0;
+    color: #64748b;
+    font-size: 13px;
 }
 
 .tutorial-fechar {
@@ -226,12 +233,12 @@ input:focus, select:focus {
     color: #1a1a1a;
 }
 
-.tutorial-passo {
-    display: none;
-}
-
-.tutorial-passo.ativo {
-    display: block;
+.passo-indicador:focus-visible,
+.tutorial-fechar:focus-visible,
+.tutorial-navegacao button:focus-visible,
+.tutorial-acoes button:focus-visible {
+    outline: 3px solid #af8600;
+    outline-offset: 2px;
 }
 
 .tutorial-passo h3 {
@@ -320,6 +327,34 @@ input:focus, select:focus {
     color: #5f8066;
 }
 
+.texto-aviso {
+    color: #b42318;
+}
+
+.tutorial-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.tutorial-acoes button {
+    width: auto;
+    padding: 9px 12px;
+}
+
+.tutorial-acao-secundaria {
+    background: #ffffff;
+    color: #1a1a1a;
+    border: 1.5px solid #d4af37;
+}
+
+.tutorial-acao-principal {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
 .exemplo-sucesso-icon {
     display: flex;
     align-items: center;
@@ -345,6 +380,10 @@ input:focus, select:focus {
     border: 1px solid #cbd5e1;
     border-radius: 6px;
     padding: 28px 12px;
+}
+
+.texto-configuracoes {
+    color: #af912f;
 }
 
 .exemplo-editor {
@@ -468,6 +507,10 @@ input:focus, select:focus {
 
 .btn-tutorial-voltar {
     justify-self: start;
+}
+
+.btn-tutorial-voltar:disabled {
+    opacity: 0.5;
 }
 
 .btn-tutorial-avancar {
